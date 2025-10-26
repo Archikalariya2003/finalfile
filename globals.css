@@ -2,11 +2,4 @@
 @tailwind components;
 @tailwind utilities;
 
-html,body,#__next{
-  height:100%;
-}
-
-/* Small tweaks for the editor/preview */
-.prose{
-  --tw-prose-body:#111827;
-}
+body { @apply bg-gray-100 text-gray-900 }

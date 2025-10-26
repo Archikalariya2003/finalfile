@@ -1,54 +1,40 @@
-# MD Portfolio Generator
+# Mini E-commerce Storefront (Next.js + MongoDB + Stripe)
 
-A small Next.js + Tailwind app that converts Markdown into a simple portfolio site and lets you export a ZIP ready for GitHub Pages.
+This is a minimal example storefront with an admin panel.
 
-## Features
+Features implemented:
+- Product catalog, search
+- Shopping cart (localStorage)
+- Checkout using Stripe Checkout (test mode)
+- Minimal admin panel to create products
+- Simple auth endpoints (register/login) storing JWT in cookie (no UI for login in scaffold)
 
-- Live Markdown editor with preview (react-markdown + rehype-highlight)
-- Simple theme switcher (Light / Dark)
-- Export a ready-to-deploy ZIP (index.html) using Tailwind via CDN
-- Instructions for deploying to GitHub Pages
+Getting started
 
-## Quick start (local)
-
-1. Install dependencies
+1) Install dependencies
 
 ```powershell
-cd c:\Users\Archi\Desktop\internship\second-project
 npm install
 ```
 
-2. Run dev server
+2) Create `.env.local` in the project root with these values:
+
+```
+MONGODB_URI=mongodb+srv://user:pass@cluster0.mongodb.net/mydb?retryWrites=true&w=majority
+JWT_SECRET=change_this_to_a_secure_random_value
+STRIPE_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+```
+
+3) Run dev server
 
 ```powershell
 npm run dev
 ```
 
-Open http://localhost:3000.
+4) Admin panel: open `http://localhost:3000/admin` to create products.
 
-## How export works
+5) Checkout: add items to cart and press Checkout — you'll be redirected to Stripe test checkout.
 
-The Export button packages a minimal `index.html` (which includes the Tailwind CDN and highlight.js) into a ZIP file. Extract and push the contents to a GitHub repository's `gh-pages` branch or use GitHub Pages from the `main` branch `docs/` folder.
-
-## Deploy to GitHub Pages
-
-Option A — manual (recommended):
-
-- Create a new repository on GitHub.
-- Extract the ZIP and push the `index.html` file to the repository's `main` branch under `docs/` (or to the `gh-pages` branch)
-- Enable GitHub Pages in repository settings.
-
-Option B — CLI (if you have GitHub CLI configured):
-
-- Create a repo locally, copy the `index.html` into `docs/`, and run `gh repo create` and `gh pages` commands. See GitHub CLI docs.
-
-## Notes & next steps
-
-- The exported HTML uses a minimal markdown->HTML converter implemented in the app; for production-grade exports consider a full remark pipeline to render all markdown constructs server-side.
-- Add user authentication + direct GitHub deployment (via OAuth/PAT) as a future enhancement.
-
-## Files of interest
-
-- `pages/index.js` — editor, preview, and export logic
-- `pages/_app.js` — theme wrapper and layout
-- `styles/globals.css` — Tailwind entry
+Notes & next steps
+- This scaffold omits some production-grade features: CSRF protection, Stripe webhook handling (to mark orders paid), detailed auth UI, and admin route protection. These are natural next steps.
